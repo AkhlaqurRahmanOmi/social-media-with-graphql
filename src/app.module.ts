@@ -7,6 +7,8 @@ import dbConfig from './config/db.config';
 import { GraphQLModule } from '@nestjs/graphql';
 import { ApolloDriver, ApolloDriverConfig } from '@nestjs/apollo';
 import { UserModule } from './user/user.module';
+import { AuthModule } from './auth/auth.module';
+import { PubSubModule } from './common/pubsub/pubsub.module';
 
 @Module({
   imports: [
@@ -18,15 +20,20 @@ import { UserModule } from './user/user.module';
     TypeOrmModule.forRootAsync({
       useFactory: dbConfig,
     }),
-
     GraphQLModule.forRoot<ApolloDriverConfig>({
       driver: ApolloDriver,
       autoSchemaFile: true,
       debug: true,
-      playground: true
+      playground: true,
+      installSubscriptionHandlers: true,
+      subscriptions: {
+        'graphql-ws': true,
+        'subscriptions-transport-ws': true,
+      },
     }),
-
-    UserModule
+    PubSubModule, 
+    UserModule,
+    AuthModule,
   ],
   controllers: [AppController],
   providers: [AppService],

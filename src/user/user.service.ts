@@ -31,8 +31,8 @@ export class UserService {
     return await this.userRepo.save( new User(Object.assign(updatedUser, updateUserInput)) );
   }
 
-  async  remove(id: number) {
-    const result = await this.userRepo.delete(id);
-    return result.affected === 0; // Returns true if a user was deleted
-  }
+  async remove(id: number) {
+  const result = await this.userRepo.delete(id);
+  return (result.affected ?? 0) > 0; // Returns true if a user was deleted
+}
 }

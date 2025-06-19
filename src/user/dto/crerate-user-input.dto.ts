@@ -1,5 +1,5 @@
 import { Field, InputType } from '@nestjs/graphql';
-import { IsEmail, IsString } from 'class-validator';
+import { IsEmail, IsString, MinLength } from 'class-validator';
 
 @InputType()
 export class CrerateUserInputDto {
@@ -10,4 +10,8 @@ export class CrerateUserInputDto {
   @IsString()
   @IsEmail()
   email: string;
+  @Field()
+  @IsString()
+  @MinLength(3)
+  password: string;
 }
